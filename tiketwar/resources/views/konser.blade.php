@@ -163,6 +163,52 @@
         </tbody>
     </table>
 
-    {{ $daftarKonser->links() }}
+    @if ($daftarKonser->hasPages())
+        <div class="d-flex flex-column align-items-center mt-4">
+            <nav>
+                <ul class="pagination mb-0">
+                    @if ($daftarKonser->onFirstPage())
+                        <li class="page-item disabled">
+                            <span class="page-link">&lsaquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $daftarKonser->previousPageUrl() }}">
+                                &lsaquo;
+                            </a>
+                        </li>
+                    @endif
+
+                    @foreach ($daftarKonser->getUrlRange(1, $daftarKonser->lastPage()) as $page => $url)
+                        <li class="page-item {{ $daftarKonser->currentPage() == $page ? 'active' : '' }}">
+                            <a class="page-link" href="{{ $url }}">
+                                {{ $page }}
+                            </a>
+                        </li>
+                    @endforeach
+
+                    @if ($daftarKonser->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $daftarKonser->nextPageUrl() }}">
+                                &rsaquo;
+                            </a>
+                        </li>
+                    @else
+                        <li class="page-item disabled">
+                            <span class="page-link">&rsaquo;</span>
+                        </li>
+                    @endif
+
+                </ul>
+            </nav>
+
+            <small class="text-muted mt-2">
+                Showing {{ $daftarKonser->firstItem() ?? 0 }}
+                to {{ $daftarKonser->lastItem() ?? 0 }}
+                of {{ $daftarKonser->total() }} results
+            </small>
+
+        </div>
+    @endif
 
 @endsection
