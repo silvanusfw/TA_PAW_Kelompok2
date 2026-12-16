@@ -26,4 +26,6 @@ class Konser extends Model
     {
         return $this->hasMany(Pesanan::class);
     }
+
+    //bakal ada tabel baru 
 }
