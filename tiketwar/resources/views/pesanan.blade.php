@@ -1,3 +1,4 @@
+
 @extends('layouts.main')
 
 @section('title', 'Daftar Pesanan')
@@ -8,6 +9,7 @@
         <thead class="table-light">
             <tr>
                 <th>No</th>
+                <th>Kode Pesanan</th>
                 <th>Tanggal</th>
                 <th>Pemesan</th>
                 <th>Konser</th>
@@ -21,9 +23,12 @@
             @forelse ($daftarPesanan as $pesanan)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
+                    <td>{{ $pesanan->kode_pesanan }}</td>
                     <td>{{ $pesanan->created_at->format('d-m-Y H:i') }}</td>
-                    <td>{{ $pesanan->nama_pemesan }}<br>
-                    <small class="text-muted">{{ $pesanan->email }}</small></td>
+                    <td>
+                        {{ $pesanan->nama_pemesan }}<br>
+                        <small class="text-muted">{{ $pesanan->email }}</small>
+                    </td>
                     <td>{{ $pesanan->konser->nama }}</td>
                     <td>{{ $pesanan->jumlah }}</td>
                     <td>Rp{{ number_format($pesanan->total, 0, ',', '.') }}</td>
@@ -31,28 +36,28 @@
                         @include('partials.badge-status', ['status' => $pesanan->status])
                     </td>
                     <td>
-                    @if ($pesanan->status === 'menunggu_bayar')
-                        <form action="{{ route('pesanan.bayar', $pesanan) }}"
-                            method="POST" class="d-inline">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="btn btn-sm btn-success">Bayar</button>
-                        </form>
-                        <form action="{{ route('pesanan.batal', $pesanan) }}"
-                            method="POST" class="d-inline"
-                            onsubmit="return confirm('Batalkan pesanan ini?')">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Batal</button>
-                        </form>
-                    @else
-                        <span class="text-muted">-</span>
-                    @endif
-                </td>
-            </tr>
+                        @if ($pesanan->status === 'menunggu_bayar')
+                            <form action="{{ route('pesanan.bayar', $pesanan) }}"
+                                method="POST" class="d-inline">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="btn btn-sm btn-success">Bayar</button>
+                            </form>
+                            <form action="{{ route('pesanan.batal', $pesanan) }}"
+                                method="POST" class="d-inline"
+                                onsubmit="return confirm('Batalkan pesanan ini?')">
+                                @csrf
+                                @method('PATCH')
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Batal</button>
+                            </form>
+                        @else
+                            <span class="text-muted">-</span>
+                        @endif
+                    </td>
+                </tr>
             @empty
                 <tr>
-                    <td colspan="8" class="text-center">Belum ada pesanan.</td>
+                    <td colspan="9" class="text-center">Belum ada pesanan.</td>
                 </tr>
             @endforelse
         </tbody>
