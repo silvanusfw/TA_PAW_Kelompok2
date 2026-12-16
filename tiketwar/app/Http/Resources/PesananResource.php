@@ -11,6 +11,10 @@ class PesananResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'kode_pesanan' => $this->when(
+                $request->routeIs('api.pesanan.store'),
+                $this->kode_pesanan
+            ),
             'konser_id' => $this->konser_id,
             'nama_pemesan' => $this->nama_pemesan,
             'email' => $this->email,

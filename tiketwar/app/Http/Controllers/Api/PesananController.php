@@ -22,13 +22,17 @@ class PesananController extends Controller
             'jumlah' => ['required', 'integer', 'min:1'],
         ]);
 
+            
         $pesanan = DB::transaction(function () use ($konser, $data) {
+
             $terkunci = Konser::lockForUpdate()->findOrFail($konser->id);
-                if ($data['jumlah'] > $terkunci->sisa) {
-                    throw ValidationException::withMessages([
-                        'jumlah' => 'Sisa tiket hanya ' . $terkunci->sisa . '.',
-                    ]);
-                }
+
+            if ($data['jumlah'] > $terkunci->sisa) {
+                throw ValidationException::withMessages([
+                    'jumlah' => 'Sisa tiket hanya ' . $terkunci->sisa . '.',
+                ]);
+            }
+
             
             $pesanan = Pesanan::create([
                 'konser_id' => $terkunci->id,
@@ -39,15 +43,18 @@ class PesananController extends Controller
                 'total' => $terkunci->harga * $data['jumlah'],
                 'status' => Pesanan::MENUNGGU_BAYAR,
             ]);
-            
+
             $terkunci->decrement('sisa', $data['jumlah']);
+
+            
             return $pesanan;
         });
 
-        return (new PesananResource($pesanan))
-            ->response()
-            ->setStatusCode(201);
-    }
+       
+            return (new PesananResource($pesanan))
+                ->response()
+                ->setStatusCode(201);
+        }
 
     public function index()
     {
