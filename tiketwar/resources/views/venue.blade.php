@@ -15,8 +15,6 @@
                 <tr>
                     <th>No</th>
                     <th>Nama Venue</th>
-                    <th>Kota</th>
-                    <th>Alamat</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -26,8 +24,6 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $venue->nama }}</td>
-                        <td>{{ $venue->kota }}</td>
-                        <td>{{ $venue->alamat ?? '-' }}</td>
                         <td>
                             <a href="{{ route('venue.edit', ['id' => $venue->id]) }}"
                                class="btn btn-sm btn-warning">
