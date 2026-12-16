@@ -82,4 +82,27 @@
         @enderror
     </div>
 
+    <div class="mb-3">
+    <label for="poster" class="form-label">Poster Konser * (PNG, JPG, JPEG — Maks. 2MB)</label>
+    <input type="file"
+           name="poster"
+           id="poster"
+           class="form-control @error('poster') is-invalid @enderror"
+           accept="image/jpeg,image/png,image/webp">
+
+    @error('poster')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+
+    @if(isset($konser) && $konser->poster)
+        <div class="mt-2">
+            <small class="text-muted d-block">Poster saat ini:</small>
+            <img src="{{ $konser->poster_url }}"
+                 alt="Poster {{ $konser->nama }}"
+                 class="img-thumbnail mt-1"
+                 style="max-height: 160px; object-fit: cover;">
+        </div>
+    @endif
+</div>
+
 </div>
