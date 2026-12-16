@@ -7,6 +7,35 @@ Anggota Kelompok 2 (Ica):
 - Emanita Chatarina Br Ginting / 240712813
 - Yoel Lanang Seto Utomo / 240712782
 
+## Fitur B - Venue dan Genre
+
+Setiap konser terhubung dengan satu Venue dan satu Genre. Admin dapat mengelola data Venue dan Genre melalui fitur tambah, lihat, ubah, dan hapus. Venue atau Genre yang masih digunakan oleh konser tidak dapat dihapus dan sistem menampilkan pesan penolakan.
+
+Pengunjung dapat memfilter konser berdasarkan Venue dan Genre, serta mencari konser berdasarkan nama. Filter dan pencarian dapat digunakan secara bersamaan. Daftar konser dilengkapi pagination yang tetap mempertahankan filter dan pencarian ketika berpindah halaman. Informasi Venue dan Genre juga ditampilkan pada daftar dan detail konser.
+
+### Cara Menjalankan
+
+Jalankan perintah berikut pada terminal di folder `tiketwar` untuk menjalankan migrasi tabel Venue, Genre, dan relasi pada tabel konser:
+
+```bash
+php artisan migrate
+```
+
+Untuk membangun ulang database dan mengisi datanya sesuai Seeder
+```bash
+php artisan migrate:fresh --seed
+```
+
+### Cara Demonstrasi
+
+1. Login sebagai admin.
+2. Buka menu Venue dan Genre, kemudian coba tambah, ubah, dan hapus data.
+3. Tambahkan Venue dan Genre pada data konser.
+4. Buka daftar konser dan coba gunakan filter Venue, filter Genre, serta pencarian nama secara bersamaan.
+5. Pindah halaman untuk memastikan filter dan pencarian tetap dipertahankan.
+6. Buka detail konser untuk melihat informasi Venue dan Genre.
+7. Coba hapus Venue atau Genre yang masih digunakan oleh konser untuk memastikan sistem menolak penghapusan dan menampilkan pesan yang sesuai.
+
 ## Fitur D - Pesanan Kedaluwarsa
 
 Pesanan dengan status menunggu bayar memiliki batas waktu pembayaran 
