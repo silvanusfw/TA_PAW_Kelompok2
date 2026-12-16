@@ -5,6 +5,25 @@
 @section('content')
 <h1 class="mb-3">Pesan Tiket</h1>
 
+@if (session('kode_pesanan'))
+    <div class="alert alert-success mb-4">
+        <h5 class="alert-heading">Pesanan berhasil dibuat!</h5>
+
+        <p class="mb-1">Status: Menunggu Bayar</p>
+
+        <p class="mb-1">Kode pesanan Anda:</p>
+
+        <h4 class="fw-bold">
+            {{ session('kode_pesanan') }}
+        </h4>
+
+        <p class="mb-0">
+            Simpan kode ini untuk melihat detail dan
+            status pesanan Anda melalui fitur Riwayat Pesanan.
+        </p>
+    </div>
+@endif
+
 <div class="card mb-4">
     <div class="card-body">
         <h2 class="h5">{{ $konser->nama }}</h2>
