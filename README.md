@@ -82,6 +82,7 @@ menghubungkan penyimpanan publik dan menjalankan migrasi kolom poster:
 ```bash
 php artisan storage:link
 php artisan migrate
+```
 
 
 ## Fitur G - Riwayat Pesanan
