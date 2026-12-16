@@ -62,5 +62,5 @@ export function cariRiwayatPesanan(kodePesanan) {
         body: JSON.stringify({
             kode_pesanan: kodePesanan,
         }),
-    });
+    }).then((body) => body.data);
 }

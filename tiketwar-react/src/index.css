@@ -83,3 +83,63 @@ a { color: #1d4ed8; }
 }
 .pemberitahuan.error { background: #fee2e2; color: #991b1b; }
 .pemberitahuan.sukses { background: #dcfce7; color: #166534; }
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-menu a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+    color: #ffffff;
+}
+
+.nav-menu a.active {
+    color: #ffffff;
+    border-bottom-color: #60a5fa;
+}
+
+
+
+.form-cari-pesanan {
+    padding: 24px;
+}
+
+.form-cari-pesanan h2 {
+    margin: 0 0 16px;
+}
+
+.form-cari-pesanan label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+}
+
+.form-cari-pesanan .bantuan-kode {
+    display: block;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.form-cari-pesanan .tombol {
+    margin-top: 20px;
+    align-self: flex-start;
+}

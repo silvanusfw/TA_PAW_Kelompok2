@@ -1,6 +1,5 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router';
 import FormCariPesanan from '../components/FormCariPesanan';
 import DetailPesanan from '../components/DetailPesanan';
 import Pemberitahuan from '../components/Pemberitahuan';
@@ -68,8 +67,6 @@ export default function RiwayatPesanan() {
 
     return (
         <section>
-            <Link to="/">&larr; Kembali ke daftar konser</Link>
-
             <h1>Riwayat Pesanan</h1>
 
             <p className="meta">

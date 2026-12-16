@@ -1,4 +1,4 @@
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 export default function Navbar() {
     return (
@@ -6,6 +6,16 @@ export default function Navbar() {
             <Link to="/" className="merek">
                 TiketWar
             </Link>
+
+            <nav className="nav-menu">
+                <NavLink to="/" end>
+                    Daftar Konser
+                </NavLink>
+
+                <NavLink to="/riwayat-pesanan">
+                    Riwayat Pesanan
+                </NavLink>
+            </nav>
         </header>
     );
 }
