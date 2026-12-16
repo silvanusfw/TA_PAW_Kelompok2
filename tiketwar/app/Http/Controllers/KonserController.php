@@ -8,40 +8,78 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use App\Models\Genre;
+use App\Models\Venue;
 
 class KonserController extends Controller
 {
     public function index(Request $request): View
     {
-        $daftarKonser = Konser::with('promotor')
+        $daftarKonser = Konser::with(['promotor', 'venue', 'genre'])
             ->when(
                 $request->query('kota'),
                 fn ($query, $kota) => $query->where('kota', $kota)
             )
+            ->when(
+                $request->query('genre_id'),
+                fn ($query, $genre_id) => $query->where('genre_id', $genre_id)
+            )
+            ->when(
+                $request->query('venue_id'),
+                fn ($query, $venue_id) => $query->where('venue_id', $venue_id)
+            )
+            ->when(
+                $request->query('search'),
+                fn ($query, $search) => $query->where('nama', 'like', "%{$search}%")
+            )
             ->orderBy('tanggal')
-            ->get();
+            ->paginate(10)
+            ->withQueryString();
 
-        $daftarKota = Konser::select('kota')->distinct()->orderBy('kota')->pluck('kota');
+        $daftarKota = Konser::select('kota')
+            ->distinct()
+            ->orderBy('kota')
+            ->pluck('kota');
 
-        return view('konser', compact('daftarKonser', 'daftarKota'));
+        $daftarGenre = Genre::orderBy('nama')->get();
+
+        $daftarVenue = Venue::orderBy('nama')->get();
+
+        return view('konser', compact(
+            'daftarKonser',
+            'daftarKota',
+            'daftarGenre',
+            'daftarVenue'
+        ));
     }
 
     public function show($id): View
     {
-        $konser = Konser::with('promotor')->findOrFail($id);
+        $konser = Konser::with(['promotor', 'venue', 'genre'])
+            ->findOrFail($id);
+
         return view('konser-detail', compact('konser'));
     }
 
     public function create(): View
     {
         $daftarPromotor = Promotor::orderBy('nama')->get();
-        return view('konser-create', compact('daftarPromotor'));
+        $daftarVenue = Venue::orderBy('nama')->get();
+        $daftarGenre = Genre::orderBy('nama')->get();
+
+        return view('konser-create', compact(
+            'daftarPromotor',
+            'daftarVenue',
+            'daftarGenre'
+        ));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'promotor_id' => ['required', 'exists:promotors,id'],
+            'venue_id' => ['required', 'exists:venues,id'],
+            'genre_id' => ['required', 'exists:genres,id'],
             'nama' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],
@@ -68,8 +106,17 @@ class KonserController extends Controller
     public function edit($id): View
     {
         $konser = Konser::findOrFail($id);
+
         $daftarPromotor = Promotor::orderBy('nama')->get();
-        return view('konser-edit', compact('konser', 'daftarPromotor'));
+        $daftarVenue = Venue::orderBy('nama')->get();
+        $daftarGenre = Genre::orderBy('nama')->get();
+
+        return view('konser-edit', compact(
+            'konser',
+            'daftarPromotor',
+            'daftarVenue',
+            'daftarGenre'
+        ));
     }
 
     public function update(Request $request, $id): RedirectResponse
@@ -77,6 +124,8 @@ class KonserController extends Controller
         $konser = Konser::findOrFail($id);
         $data = $request->validate([
             'promotor_id' => ['required', 'exists:promotors,id'],
+            'venue_id' => ['required', 'exists:venues,id'],
+            'genre_id' => ['required', 'exists:genres,id'],
             'nama' => ['required', 'string', 'max:255'],
             'kota' => ['required', 'string', 'max:100'],
             'harga' => ['required', 'integer', 'min:0'],

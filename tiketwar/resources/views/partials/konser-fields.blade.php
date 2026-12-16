@@ -15,6 +15,48 @@
     </div>
 
     <div class="mb-3">
+        <label for="venue_id" class="form-label">Venue</label>
+
+        <select name="venue_id" id="venue_id"
+            class="form-select @error('venue_id') is-invalid @enderror">
+
+            <option value="">-- Pilih venue --</option>
+
+            @foreach ($daftarVenue as $venue)
+                <option value="{{ $venue->id }}"
+                    @selected(old('venue_id', $konser->venue_id ?? '') == $venue->id)>
+                    {{ $venue->nama }} - {{ $venue->kota }}
+                </option>
+            @endforeach
+        </select>
+
+        @error('venue_id')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="mb-3">
+        <label for="genre_id" class="form-label">Genre</label>
+
+        <select name="genre_id" id="genre_id"
+            class="form-select @error('genre_id') is-invalid @enderror">
+
+            <option value="">-- Pilih genre --</option>
+
+            @foreach ($daftarGenre as $genre)
+                <option value="{{ $genre->id }}"
+                    @selected(old('genre_id', $konser->genre_id ?? '') == $genre->id)>
+                    {{ $genre->nama }}
+                </option>
+            @endforeach
+        </select>
+
+        @error('genre_id')
+            <div class="invalid-feedback">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="mb-3">
         <label for="nama" class="form-label">Nama Konser</label>
         <input type="text" name="nama" id="nama" 
             class="form-control @error('nama') is-invalid @enderror" 

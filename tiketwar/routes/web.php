@@ -9,6 +9,8 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AkunController;
+use App\Http\Controllers\GenreController;
+use App\Http\Controllers\VenueController;
 
 /*
     GUIDED 9 (BLADE)
@@ -106,6 +108,33 @@ Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index
 
 Route::get('/laporan/pdf', [LaporanController::class, 'pdf'])->name('laporan.pdf');
 
+Route::middleware('auth')->group(function () {
+    //Genre
+    Route::get('/genre', [GenreController::class, 'index'])->name('genre.index');
+
+    Route::get('/genre/create', [GenreController::class, 'create'])->name('genre.create');
+
+    Route::post('/genre', [GenreController::class, 'store'])->name('genre.store');
+
+    Route::get('/genre/{id}/edit', [GenreController::class, 'edit'])->whereNumber('id')->name('genre.edit');
+
+    Route::put('/genre/{id}', [GenreController::class, 'update'])->whereNumber('id')->name('genre.update');
+
+    Route::delete('/genre/{id}', [GenreController::class, 'destroy'])->whereNumber('id')->name('genre.destroy');
+
+    //Venue
+    Route::get('/venue', [VenueController::class, 'index'])->name('venue.index');
+
+    Route::get('/venue/create', [VenueController::class, 'create'])->name('venue.create');
+
+    Route::post('/venue', [VenueController::class, 'store'])->name('venue.store');
+
+    Route::get('/venue/{id}/edit', [VenueController::class, 'edit'])->whereNumber('id')->name('venue.edit');
+
+    Route::put('/venue/{id}', [VenueController::class, 'update'])->whereNumber('id')->name('venue.update');
+
+    Route::delete('/venue/{id}', [VenueController::class, 'destroy'])->whereNumber('id')->name('venue.destroy');
+});
 
 // Login dan logout admin  
 Route::get('/login', [AuthController::class, 'showLogin']) 
