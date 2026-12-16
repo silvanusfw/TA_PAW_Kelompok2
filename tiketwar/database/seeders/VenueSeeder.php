@@ -10,19 +10,19 @@ class VenueSeeder extends Seeder
     public function run(): void
     {
         Venue::create([
-            'nama_venue' => 'Yoel Music',
+            'nama' => 'Yoel Music',
             'kota' => 'Yogyakarta',
             'alamat' => 'Jl. Kota',
         ]);
 
         Venue::create([
-            'nama_venue' => 'Echofest',
+            'nama' => 'Echofest',
             'kota' => 'Sleman',
             'alamat' => 'Sadhar',
         ]);
 
         Venue::create([
-            'nama_venue' => 'Prambanan Fest',
+            'nama' => 'Prambanan Fest',
             'kota' => 'Sleman',
             'alamat' => 'Jl. Prambanan',
         ]);

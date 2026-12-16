@@ -20,9 +20,9 @@ class DatabaseSeeder extends Seeder
             GenreSeeder::class,
         ]);
 
-        $yoelMusic = Venue::where('nama_venue', 'Yoel Music')->firstOrFail();
-        $echofest = Venue::where('nama_venue', 'Echofest')->firstOrFail();
-        $prambananFest = Venue::where('nama_venue', 'Prambanan Fest')->firstOrFail();
+        $yoelMusic = Venue::where('nama', 'Yoel Music')->firstOrFail();
+        $echofest = Venue::where('nama', 'Echofest')->firstOrFail();
+        $prambananFest = Venue::where('nama', 'Prambanan Fest')->firstOrFail();
 
         $pop = Genre::where('nama', 'Pop')->firstOrFail();
         $rock = Genre::where('nama', 'Rock')->firstOrFail();

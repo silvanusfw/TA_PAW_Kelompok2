@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('venues', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_venue');
+            $table->string('nama');
             $table->string('kota');
             $table->text('alamat')->nullable();
             $table->timestamps();
