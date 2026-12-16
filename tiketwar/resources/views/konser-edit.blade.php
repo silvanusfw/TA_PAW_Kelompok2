@@ -5,7 +5,7 @@
 @section('content')
     <h1 class="mb-3">Ubah Konser</h1>
     
-    <form action="{{ route('konser.update', ['id' => $konser->id]) }}" method="POST">
+    <form action="{{ route('konser.update', ['id' => $konser->id]) }}" method="POST" enctype="multipart/form-data">        
         @csrf
         @method('PUT')
         @include('partials.konser-fields')
