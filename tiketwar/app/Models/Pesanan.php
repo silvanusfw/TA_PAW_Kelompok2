@@ -20,6 +20,7 @@ class Pesanan extends Model
             'harga_satuan',
             'total',
             'status',
+            'alasan_pembatalan',
         ];
     
     protected static function booted(): void

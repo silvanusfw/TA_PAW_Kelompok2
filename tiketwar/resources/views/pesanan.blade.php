@@ -34,6 +34,13 @@
                     <td>Rp{{ number_format($pesanan->total, 0, ',', '.') }}</td>
                     <td>
                         @include('partials.badge-status', ['status' => $pesanan->status])
+
+                        @if ($pesanan->status === 'batal')
+                            <br>
+                            <small class="text-muted">
+                                {{ $pesanan->alasan_pembatalan ?? '-' }}
+                            </small>
+                        @endif
                     </td>
                     <td>
                         @if ($pesanan->status === 'menunggu_bayar')

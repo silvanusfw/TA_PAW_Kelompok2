@@ -1,4 +1,4 @@
-# Dependency
+# Dependencies
 /vendor/
 /node_modules/
 
@@ -12,23 +12,45 @@
 /public/hot
 /public/storage
 
-# Cache dan konfigurasi lokal
+# Laravel cache
+/bootstrap/cache/*.php
+!/bootstrap/cache/.gitignore
+
+# Laravel storage
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/storage/pail
+
+# Security and local configuration
 /storage/*.key
+/auth.json
+
+# Testing
 .phpunit.result.cache
 /.phpunit.cache/
-/auth.json
-/database/*.sqlite
-/database/*.sqlite-*
 
 # IDE
 /.idea/
 /.vscode/
 /.fleet/
+/.nova/
+/.zed/
+.phpactor.json
+_ide_helper.php
 
-# Log
-npm-debug.log*
-yarn-error.log*
+# AI tools
+/.codex/
+/.cursor/
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Logs
+*.log
+
+# Laravel Homestead
+Homestead.json
+Homestead.yaml
