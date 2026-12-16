@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str; 
 
 class Pesanan extends Model
 {
@@ -20,6 +21,23 @@ class Pesanan extends Model
             'total',
             'status',
         ];
+    
+    protected static function booted(): void
+    {
+        static::creating(function (Pesanan $pesanan) {
+            $pesanan->kode_pesanan = static::generateKodePesanan();
+        });
+    }
+
+    public static function generateKodePesanan(): string
+    {
+        do {
+            $kode = Str::random(16);
+        } while (static::where('kode_pesanan', $kode)->exists());
+
+        return $kode;
+    }
+
     
     public function konser(): BelongsTo
     {
