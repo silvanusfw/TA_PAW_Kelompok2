@@ -44,3 +44,5 @@ class Konser extends Model
         return asset('images/foto_poster/default-poster.jpg');
     }
 }
+    //bakal ada tabel baru 
+}
