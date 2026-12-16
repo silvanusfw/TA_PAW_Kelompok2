@@ -14,6 +14,8 @@ class Konser extends Model
 
     protected $fillable = [
         'promotor_id',
+        'venue_id',
+        'genre_id',
         'nama',
         'kota',
         'harga',
@@ -30,6 +32,16 @@ class Konser extends Model
         return $this->belongsTo(Promotor::class);
     }
 
+    public function venue(): BelongsTo
+    {
+        return $this->belongsTo(Venue::class);
+    }
+
+    public function genre(): BelongsTo
+    {
+        return $this->belongsTo(Genre::class);
+    }
+
     public function pesanans(): HasMany
     {
         return $this->hasMany(Pesanan::class);
@@ -44,5 +56,4 @@ class Konser extends Model
         return asset('images/foto_poster/default-poster.jpg');
     }
 
-    //bakal ada tabel baru 
 }
