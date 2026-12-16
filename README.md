@@ -34,3 +34,22 @@ Sistem akan memeriksa pesanan kedaluwarsa setiap satu menit.
 4. Periksa status pesanan, alasan pembatalan, dan pengembalian stok.
 
 Batas waktu pembayaran dapat diubah melalui `config/tiketwar.php`.
+
+## Fitur H - Poster Konser
+
+Penambahan data konser baru mewajibkan pengunggahan berkas poster 
+dengan format PNG, JPG, atau JPEG (maksimal 2 MB), sedangkan 
+pengubahan data konser bersifat opsional untuk mengganti poster. 
+Berkas poster disimpan ke folder `foto_poster` pada disk `public`, 
+file lama dihapus otomatis saat poster diganti atau konser dihapus, 
+serta tersedia poster bawaan di `public/images/foto_poster/default-poster.jpg` 
+jika poster tidak tersedia.
+
+### Cara Menjalankan
+
+Jalankan perintah berikut pada terminal di folder `tiketwar` untuk 
+menghubungkan penyimpanan publik dan menjalankan migrasi kolom poster:
+
+```bash
+php artisan storage:link
+php artisan migrate
