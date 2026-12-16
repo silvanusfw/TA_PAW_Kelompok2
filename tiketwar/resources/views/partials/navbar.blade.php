@@ -7,7 +7,9 @@
             <li class="nav-item"><a class="nav-link" href="{{ route('promotor.index') }}">Promotor</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ route('tentang') }}">Tentang</a></li>
             
-            @auth 
+            @auth
+            <li class="nav-item"><a class="nav-link" href="{{ route('genre.index') }}">Genre</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ route('venue.index') }}">Venue</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ route('pesanan.index') }}">Pesanan</a></li>
             <li class="nav-item"><a class="nav-link" href="{{ route('laporan.index') }}">Laporan</a></li> 
             @endauth

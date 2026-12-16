@@ -22,6 +22,7 @@ class PesananResource extends JsonResource
             'harga_satuan' => $this->harga_satuan,
             'total' => $this->total,
             'status' => $this->status,
+            'alasan_pembatalan' => $this->alasan_pembatalan,
             'dibuat' => $this->created_at?->toDateTimeString(),
         ];
     }

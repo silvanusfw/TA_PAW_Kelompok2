@@ -2,24 +2,44 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Konser extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'promotor_id',
+        'venue_id',
+        'genre_id',
         'nama',
         'kota',
         'harga',
         'sisa',
         'tanggal',
         'deskripsi',
+        'poster',
     ];
 
-    public function promotor(): BelongsTo {
+    protected $appends = ['poster_url'];
+
+    public function promotor(): BelongsTo
+    {
         return $this->belongsTo(Promotor::class);
+    }
+
+    public function venue(): BelongsTo
+    {
+        return $this->belongsTo(Venue::class);
+    }
+
+    public function genre(): BelongsTo
+    {
+        return $this->belongsTo(Genre::class);
     }
 
     public function pesanans(): HasMany
@@ -27,5 +47,13 @@ class Konser extends Model
         return $this->hasMany(Pesanan::class);
     }
 
-    //bakal ada tabel baru 
+    public function getPosterUrlAttribute(): string
+    {
+        if ($this->poster && Storage::disk('public')->exists($this->poster)) {
+            return asset('storage/' . $this->poster);
+        }
+
+        return asset('images/foto_poster/default-poster.jpg');
+    }
+
 }
