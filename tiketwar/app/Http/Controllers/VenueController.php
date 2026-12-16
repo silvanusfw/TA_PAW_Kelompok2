@@ -18,9 +18,7 @@ class VenueController extends Controller
 
     public function store(Request $request) {
         $data = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kota' => ['required', 'string', 'max:255'],
-            'alamat' => ['required', 'string', 'max:255'],
+            'nama' => ['required', 'string', 'max:255']
         ]);
 
         Venue::create($data);
@@ -39,9 +37,7 @@ class VenueController extends Controller
         $venue = Venue::findOrFail($id);
 
         $data = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kota' => ['required', 'string', 'max:255'],
-            'alamat' => ['required', 'string', 'max:255'],
+            'nama' => ['required', 'string', 'max:255']
         ]);
 
         $venue->update($data);

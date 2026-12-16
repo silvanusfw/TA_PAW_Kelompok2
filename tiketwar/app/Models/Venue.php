@@ -8,9 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Venue extends Model
 {
     protected $fillable = [
-        'nama',
-        'kota',
-        'alamat',
+        'nama'
     ];
 
     public function konsers(): HasMany
