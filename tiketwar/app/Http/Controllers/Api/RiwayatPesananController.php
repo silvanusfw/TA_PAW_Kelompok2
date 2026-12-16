@@ -14,7 +14,7 @@ class RiwayatPesananController extends Controller
     {
         // Validasi input kode pesanan.
         $data = $request->validate([
-            'kode_pesanan' => ['required', 'string', 'size:16'],
+            'kode_pesanan' => ['required', 'string', 'size:16', 'alpha_num:ascii'],
         ]);
 
         // Mencari pesanan berdasarkan kode.
@@ -23,10 +23,11 @@ class RiwayatPesananController extends Controller
             ->first();
 
         // Jika kode pesanan tidak ditemukan.
-        if (!$pesanan) {
+        if (!$pesanan || $pesanan->kode_pesanan !== $data['kode_pesanan']) {
             return response()->json([
                 'message' => 'Pesanan tidak ditemukan.',
-            ], 404);
+            ], 404)
+                ->header('Cache-Control', 'no-store');
         }
 
         // Mengembalikan detail pesanan yang ditemukan.
@@ -42,6 +43,7 @@ class RiwayatPesananController extends Controller
                 'status' => $pesanan->status,
                 'dibuat' => $pesanan->created_at?->toDateTimeString(),
             ],
-        ], 200);
+        ], 200)
+            ->header('Cache-Control', 'no-store');
     }
 }

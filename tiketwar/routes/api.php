@@ -22,6 +22,7 @@ Route::post('/konser/{konser}/pesanan', [PesananController::class, 'store']) // 
     ->whereNumber('konser')->name('api.pesanan.store'); 
 
 Route::post('/riwayat-pesanan', [RiwayatPesananController::class, 'cari'])
+    ->middleware('throttle:riwayat-pesanan')
     ->name('api.riwayat-pesanan.cari');
 
 Route::middleware('auth:sanctum')->group(function () {
