@@ -19,6 +19,7 @@ class Pesanan extends Model
             'harga_satuan',
             'total',
             'status',
+            'alasan_pembatalan',
         ];
     
     public function konser(): BelongsTo
