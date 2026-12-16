@@ -88,9 +88,11 @@ class PesananController extends Controller
         $hasil = $pesananService->batal($pesanan, 'Dibatalkan secara manual');
 
         if ($hasil === null) {
-            return response()->json(['message' => 'Hanya pesanan menunggu bayar yang bisa dibatalkan.'], 409);
+            return redirect()->route('pesanan.index')
+                ->with('error', 'Hanya pesanan menunggu bayar yang bisa dibatalkan.');
         }
 
-        return new PesananResource($hasil);
-    }
+        return redirect()->route('pesanan.index')
+            ->with('success', 'Pesanan dibatalkan dan stok dikembalikan.');
+        }
 }
