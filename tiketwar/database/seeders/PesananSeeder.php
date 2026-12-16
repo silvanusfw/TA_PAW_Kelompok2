@@ -51,6 +51,8 @@ class PesananSeeder extends Seeder
             'status' => $status,
         ]);
 
+        $pesanan->kode_pesanan = Pesanan::generateKodePesanan();
+
         $pesanan->created_at = now()->subDays($hariLalu);
         $pesanan->save();
         

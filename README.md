@@ -53,3 +53,49 @@ menghubungkan penyimpanan publik dan menjalankan migrasi kolom poster:
 ```bash
 php artisan storage:link
 php artisan migrate
+
+
+## Fitur G - Riwayat Pesanan
+
+Pelanggan dapat melihat detail dan status pesanan tanpa melakukan login
+dengan memasukkan kode pesanan. Setiap pesanan baru, termasuk data dari
+seeder, memiliki kode unik yang terdiri dari 16 karakter alfanumerik,
+tidak berurutan, dan tidak mudah ditebak. Sistem hanya menampilkan
+informasi pesanan yang sesuai dengan kode yang dimasukkan. Jika kode
+tidak ditemukan, sistem menampilkan pesan "Pesanan tidak ditemukan".
+
+### Cara Menjalankan
+
+Jalankan perintah berikut pada terminal di folder `tiketwar`:
+
+```bash
+php artisan migrate
+php artisan serve
+```
+
+Jalankan perintah berikut pada terminal tambahan di folder `tiketwar-react`:
+
+```bash
+npm run dev
+```
+
+### Cara Demonstrasi
+
+1. Buat pesanan baru melalui Laravel atau gunakan pesanan yang sudah
+   tersedia pada database.
+2. Salin kode pesanan dari daftar pesanan admin.
+3. Buka aplikasi React dan pilih menu Riwayat Pesanan.
+4. Masukkan kode pesanan, kemudian klik tombol Cari Pesanan.
+5. Periksa kesesuaian detail dan status pesanan yang ditampilkan.
+6. Masukkan kode lain yang tidak tersedia untuk memastikan sistem
+   menampilkan pesan "Pesanan tidak ditemukan".
+
+### Kebijakan Keamanan
+
+Kode pesanan bersifat unik dan case-sensitive. Pencarian dibatasi
+maksimal 10 request per menit berdasarkan alamat IP untuk mengurangi
+risiko brute-force. API tidak menampilkan informasi pribadi pelanggan
+maupun data pesanan lainnya, serta menggunakan header
+`Cache-Control: no-store` untuk mencegah penyimpanan respons pada cache.
+
+Endpoint pencarian: `POST /api/riwayat-pesanan`.

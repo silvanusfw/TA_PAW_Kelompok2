@@ -55,3 +55,12 @@ export function buatPesanan(konserId, data) {
         body: JSON.stringify(data),
     }).then((body) => body.data);
 }
+
+export function cariRiwayatPesanan(kodePesanan) {
+    return request('/riwayat-pesanan', {
+        method: 'POST',
+        body: JSON.stringify({
+            kode_pesanan: kodePesanan,
+        }),
+    }).then((body) => body.data);
+}
