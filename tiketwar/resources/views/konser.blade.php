@@ -29,10 +29,11 @@
     </form>
 
 
-    <table class="table table-bordered">
+    <table class="table table-bordered align-middle">
         <thead class="table-light">
             <tr>
                 <th>No</th>
+                <th>Poster</th>
                 <th>Konser</th>
                 <th>Promotor</th>
                 <th>Kota</th>
@@ -47,6 +48,12 @@
             @forelse ($daftarKonser as $konser)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
+                    <td>
+                        <img src="{{ $konser->poster_url }}"
+                             alt="Poster {{ $konser['nama'] }}"
+                             class="rounded"
+                             style="width: 60px; height: 80px; object-fit: cover;">
+                    </td>
                     <td class="{{ $konser['sisa'] == 0 ? 'sold-out' : '' }}">{{ $konser['nama'] }}</td>
                     <td>{{ $konser['kota'] }}</td>
                     <td>{{ $konser->promotor->nama}}</td>
@@ -79,7 +86,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="9" class="text-center">Belum ada konser.</td>
+                    <td colspan="10" class="text-center">Belum ada konser.</td>
                 </tr>
             @endforelse
         </tbody>
