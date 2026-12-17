@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class VenueController extends Controller
 {
     public function index() {
-        $daftarVenue = Venue::all();
+        $daftarVenue = Venue::withCount('konsers')->orderBy('nama')->get();
         return view('venue', compact('daftarVenue'));
     }
 
@@ -50,7 +50,7 @@ class VenueController extends Controller
         $venue = Venue::findOrFail($id);
 
         if($venue->konsers()->exists()) {
-            return redirect()->route('venue.index')->with('error', 'Venue masih punya konser, tidak bisa dihapus');
+            return redirect()->route('venue.index')->with('error', 'Venue tidak dapat dihapus karena masih digunakan oleh konser.');
         }
 
         $venue->delete();

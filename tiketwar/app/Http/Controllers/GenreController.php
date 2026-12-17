@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class GenreController extends Controller
 {
     public function index() {
-        $daftarGenre = Genre::all();
+        $daftarGenre = Genre::withCount('konsers')->orderBy('nama')->get();
 
         return view('genre', compact('daftarGenre'));
     }
