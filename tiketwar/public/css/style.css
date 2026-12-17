@@ -274,11 +274,13 @@
 .home-hero h1 {
     margin-bottom: 1rem;
     color: var(--tiketwar-text);
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.719);
 }
 
 .home-hero .lead {
     margin-bottom: 2rem;
     color: #e0e0e0;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.9);
 }
 
 .btn-gold {
