@@ -1,11 +1,383 @@
-.hero {
-    background: linear-gradient(135deg, #0d6efd, #6610f2);
-    color: #ffffff;
-    padding: 3rem 1rem;
+:root {
+    --tiketwar-bg: #0d0d0d;
+    --tiketwar-card: #181818;
+    --tiketwar-gold: #f5b942;
+    --tiketwar-text: #f5f5f5;
+    --tiketwar-muted: #a3a3a3;
+}
+
+.theme-page,
+.home-body {
+    background: var(--tiketwar-bg);
+    color: var(--tiketwar-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.theme-page h1,
+.theme-page h2,
+.theme-page h3,
+.theme-page h4 {
+    color: var(--tiketwar-text);
+}
+
+.theme-page .text-muted {
+    color: var(--tiketwar-muted) !important;
+}
+
+.theme-page .card {
+    --bs-card-border-color: rgba(255, 255, 255, 0.1);
+    color: var(--tiketwar-text);
+    background: var(--tiketwar-card);
+    border-color: var(--bs-card-border-color);
     border-radius: 0.75rem;
 }
 
+.theme-page .card-header {
+    color: var(--tiketwar-text);
+    background: #202020;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.theme-page .form-text {
+    color: var(--tiketwar-muted);
+}
+
+.theme-page .alert-success {
+    color: #9fd2b2;
+    background: rgba(45, 130, 82, 0.14);
+    border-color: rgba(70, 160, 105, 0.3);
+}
+
+.theme-page .alert-danger {
+    color: #ef9aa5;
+    background: rgba(205, 21, 42, 0.12);
+    border-color: rgba(205, 21, 42, 0.32);
+}
+
+.theme-page .alert-warning {
+    color: var(--tiketwar-gold);
+    background: rgba(245, 185, 66, 0.12);
+    border-color: rgba(245, 185, 66, 0.3);
+}
+
+.theme-page .alert-info {
+    color: var(--tiketwar-text);
+    background: var(--tiketwar-card);
+    border-color: rgba(245, 185, 66, 0.25);
+}
+
+.theme-page .table {
+    --bs-table-color: var(--tiketwar-text);
+    --bs-table-bg: var(--tiketwar-card);
+    --bs-table-border-color: rgba(255, 255, 255, 0.12);
+    --bs-table-striped-bg: #202020;
+    --bs-table-striped-color: var(--tiketwar-text);
+    --bs-table-hover-bg: #222222;
+    --bs-table-hover-color: var(--tiketwar-text);
+}
+
+.theme-page .table-light {
+    --bs-table-color: var(--tiketwar-text);
+    --bs-table-bg: #222222;
+    --bs-table-border-color: rgba(255, 255, 255, 0.12);
+    --bs-table-striped-bg: #282828;
+    --bs-table-striped-color: var(--tiketwar-text);
+}
+
+.theme-page .form-control,
+.theme-page .form-select {
+    color: var(--tiketwar-text);
+    background-color: #121212;
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.theme-page .form-control::placeholder {
+    color: #858585;
+}
+
+.theme-page .form-select option {
+    color: var(--tiketwar-text);
+    background: var(--tiketwar-card);
+}
+
+.theme-page .form-control:focus,
+.theme-page .form-select:focus {
+    color: var(--tiketwar-text);
+    background-color: #121212;
+    border-color: var(--tiketwar-gold);
+    box-shadow: 0 0 0 0.2rem rgba(245, 185, 66, 0.18);
+}
+
+.theme-page .form-control.is-invalid,
+.theme-page .form-select.is-invalid {
+    border-color: #cd152a;
+}
+
+.theme-page .form-control.is-invalid:focus,
+.theme-page .form-select.is-invalid:focus {
+    border-color: #cd152a;
+    box-shadow: 0 0 0 0.2rem rgba(205, 21, 42, 0.18);
+}
+
+.theme-page .form-control[type="file"]::file-selector-button {
+    color: var(--tiketwar-text);
+    background: #252525;
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.theme-page .img-thumbnail {
+    background: var(--tiketwar-card);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.theme-page .btn-primary,
+.theme-page .btn-success,
+.theme-page .btn-warning {
+    color: #17120a;
+    background-color: var(--tiketwar-gold);
+    border-color: var(--tiketwar-gold);
+}
+
+.theme-page .btn-primary:hover,
+.theme-page .btn-success:hover,
+.theme-page .btn-warning:hover {
+    color: #17120a;
+    background-color: #e6a923;
+    border-color: #e6a923;
+}
+
+.theme-page .btn-detail {
+    color: #17212b;
+    background-color: #45a2ff;
+    border-color: #45a2ff;
+}
+
+.theme-page .btn-detail:hover,
+.theme-page .btn-detail:focus {
+    color: #17212b;
+    background-color: #0080ff;
+    border-color: #0080ff;
+}
+
+.theme-page .btn-outline-secondary {
+    color: var(--tiketwar-muted);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.theme-page .btn-outline-secondary:hover {
+    color: var(--tiketwar-text);
+    background: #303030;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-page .page-link {
+    color: var(--tiketwar-gold);
+    background: var(--tiketwar-card);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.theme-page .page-item.active .page-link {
+    color: #17120a;
+    background: var(--tiketwar-gold);
+    border-color: var(--tiketwar-gold);
+}
+
+.theme-page .page-item.disabled .page-link {
+    color: #737373;
+    background: #141414;
+}
+
+.login-body .row.justify-content-center > div {
+    padding: 1.75rem;
+    background: var(--tiketwar-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+}
+
+.site-navbar {
+    background: #080808;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-navbar .navbar-brand {
+    color: var(--tiketwar-text);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.site-navbar .navbar-brand span,
+.home-hero h1 span {
+    color: var(--tiketwar-gold);
+}
+
+.site-navbar .nav-link,
+.site-navbar .navbar-text {
+    color: var(--tiketwar-text);
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--tiketwar-gold);
+}
+
+.site-navbar .navbar-toggler {
+    border-color: rgba(245, 185, 66, 0.5);
+}
+
+.site-nav-links,
+.site-account-links {
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.btn-outline-gold {
+    color: var(--tiketwar-gold);
+    border-color: var(--tiketwar-gold);
+}
+
+.btn-outline-gold:hover {
+    color: #15110a;
+    background: var(--tiketwar-gold);
+    border-color: var(--tiketwar-gold);
+}
+
+.home-page {
+    padding: 0;
+}
+
+.home-hero {
+    position: relative;
+    display: flex;
+    min-height: 75vh;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem;
+    background-position: center;
+    background-size: cover;
+    text-align: center;
+}
+
+.home-hero::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.78)),
+        linear-gradient(0deg, rgba(13, 13, 13, 0.65), transparent 45%);
+    content: "";
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 850px);
+}
+
+.home-hero h1 {
+    margin-bottom: 1rem;
+    color: var(--tiketwar-text);
+}
+
+.home-hero .lead {
+    margin-bottom: 2rem;
+    color: #e0e0e0;
+}
+
+.btn-gold {
+    color: #17120a;
+    background: var(--tiketwar-gold);
+    border-color: var(--tiketwar-gold);
+    font-weight: 600;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    color: #17120a;
+    background: #e6a923;
+    border-color: #e6a923;
+}
+
+.home-stats {
+    max-width: 1140px;
+}
+
+.home-stat-card {
+    color: var(--tiketwar-text);
+    background: var(--tiketwar-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    transition: border-color 0.2s ease;
+}
+
+.home-stat-card:hover {
+    border-color: rgba(245, 185, 66, 0.55);
+}
+
+.home-stat-card .display-6 {
+    color: var(--tiketwar-gold);
+    font-weight: 700;
+}
+
+.home-stat-label {
+    color: var(--tiketwar-muted);
+}
+
+.konser-action-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+}
+
+.konser-action-row > * {
+    min-width: 0;
+}
+
+.konser-action-row form {
+    margin: 0;
+}
+
+.konser-action-row .btn {
+    width: 100%;
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+}
+
+.site-footer {
+    margin-top: 1.5rem;
+    color: var(--tiketwar-muted);
+    background: #080808;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1399.98px) {
+    .site-navbar .navbar-collapse {
+        padding: 0.75rem 0;
+    }
+
+    .site-nav-links,
+    .site-account-links {
+        align-items: flex-start;
+    }
+
+    .site-account-links {
+        margin-top: 0.5rem;
+    }
+
+    .home-hero {
+        min-height: 70vh;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .home-hero {
+        min-height: 70vh;
+        padding: 4rem 1.25rem;
+    }
+
+    .home-hero h1 {
+        font-size: 2.5rem;
+    }
+}
+
 .sold-out {
-    color: #dc3545 !important;
+    color: #cd152a !important;
     font-weight: 700;
 }

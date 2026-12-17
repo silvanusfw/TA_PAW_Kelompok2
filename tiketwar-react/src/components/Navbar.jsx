@@ -4,7 +4,7 @@ export default function Navbar() {
     return (
         <header className="navbar">
             <Link to="/" className="merek">
-                TiketWar
+                Tiket<span className="merek-aksen">War</span>
             </Link>
 
             <nav className="nav-menu">

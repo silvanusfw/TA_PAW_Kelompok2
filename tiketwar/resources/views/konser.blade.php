@@ -129,23 +129,30 @@
                     </td>
 
                     <td>
-                        <a href="{{ route('konser.detail', ['id' => $konser->id]) }}"
-                            class="btn btn-sm btn-primary">
-                            Detail
-                        </a>
+                        <div class="d-grid gap-2 konser-actions">
+                            <a href="{{ route('konser.detail', ['id' => $konser->id]) }}"
+                                class="btn btn-sm btn-primary btn-detail w-100">
+                                Detail
+                            </a>
 
-                        @auth
-                            <a href="{{ route('konser.edit', ['id' => $konser->id]) }}" class="btn btn-sm btn-warning">Edit</a>
+                            @auth
+                                <div class="konser-action-row">
+                                    <a href="{{ route('konser.edit', ['id' => $konser->id]) }}"
+                                        class="btn btn-sm btn-warning w-100">
+                                        Edit
+                                    </a>
 
-                            <form action="{{ route('konser.destroy', ['id' => $konser->id]) }}"
-                                method="POST" class="d-inline"
-                                onsubmit="return confirm('Hapus konser ini?')">
-                                @csrf
-                                @method('DELETE')
+                                    <form action="{{ route('konser.destroy', ['id' => $konser->id]) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Hapus konser ini?')">
+                                        @csrf
+                                        @method('DELETE')
 
-                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                            </form>
-                        @endauth
+                                        <button type="submit" class="btn btn-sm btn-danger w-100">Hapus</button>
+                                    </form>
+                                </div>
+                            @endauth
+                        </div>
                     </td>
                 </tr>
 
