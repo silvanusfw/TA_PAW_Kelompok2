@@ -33,19 +33,21 @@ class PesananController extends Controller
             'jumlah' => ['required', 'integer', 'min:1'], // BARU
         ]); // BARU
         
-        DB::transaction(function () use ($konser, $data) { // BARU
-        
-            // Baca ulang konser sambil mengunci barisnya (sisa harus yang terbaru).
+          
+        $pesanan = DB::transaction(function () use ($konser, $data) {
+
+            // Baca ulang konser sambil mengunci barisnya.
             $terkunci = Konser::lockForUpdate()->findOrFail($konser->id);
-            
+
             if ($data['jumlah'] > $terkunci->sisa) {
                 throw ValidationException::withMessages([
                     'jumlah' => 'Sisa tiket hanya ' . $terkunci->sisa . '.',
                 ]);
             }
-            
-            // Harga dan total selalu dihitung server, bukan diambil dari form.
-            Pesanan::create([
+
+            // Harga dan total selalu dihitung server.
+           
+            $pesanan = Pesanan::create([
                 'konser_id' => $terkunci->id,
                 'nama_pemesan' => $data['nama_pemesan'],
                 'email' => $data['email'],
@@ -56,9 +58,16 @@ class PesananController extends Controller
             ]);
 
             $terkunci->decrement('sisa', $data['jumlah']);
+
+            
+            return $pesanan;
         });
-        
-        return redirect()->route('pesanan.index')->with('success', 'Pesanan berhasil dibuat. Status: menunggu bayar.');
+
+        // FITUR G 4: Redirect dan mengirim kode pesanan.
+        return redirect()->route('pesanan.create', [
+            'konser' => $konser->id,
+        ])
+            ->with('kode_pesanan', $pesanan->kode_pesanan);
     }
 
  

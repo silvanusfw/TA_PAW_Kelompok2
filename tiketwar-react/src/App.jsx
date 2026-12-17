@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router'; // BARU
 import Navbar from './components/Navbar'; //baru
 import Pemberitahuan from './components/Pemberitahuan'; //baru
 import DetailKonser from './pages/DetailKonser'; // BARU
+import RiwayatPesanan from './pages/RiwayatPesanan';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
               <Pemberitahuan jenis="error">Halaman tidak ditemukan.</Pemberitahuan>
             }
           />
+          <Route path="/riwayat-pesanan" element={<RiwayatPesanan />} />
         </Routes>
       </main>
     </>
