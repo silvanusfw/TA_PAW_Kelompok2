@@ -469,3 +469,47 @@ a:focus-visible {
         flex-wrap: wrap;
     }
 }
+
+.konfirmasi-pesanan {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.konfirmasi-pesanan h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.konfirmasi-pesanan p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.konfirmasi-kode {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.konfirmasi-pesanan .kode-pesanan {
+    color: var(--tiketwar-text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.konfirmasi-pesanan small {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.konfirmasi-pesanan .kode-pesanan {
+    font-size: 18px;
+}

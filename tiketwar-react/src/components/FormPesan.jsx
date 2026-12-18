@@ -49,12 +49,37 @@ export default function FormPesan({ konser, onBerhasil }) {
     return (
         <form className="form" onSubmit={kirim} noValidate>
             <h2>Pesan Tiket</h2>
-            {pesanan && (
+                {pesanan && (
                 <Pemberitahuan jenis="sukses">
-                    Pesanan #{pesanan.id} berhasil dibuat. Total{' '}
-                    {formatRupiah(pesanan.total)}, status {pesanan.status.replace('_', ' ')}.
+                    <div className="konfirmasi-pesanan">
+                        <h3>Pesanan berhasil dibuat!</h3>
+
+                        <p>
+                            Status: {pesanan.status === 'menunggu_bayar'
+                                ? 'Menunggu Bayar'
+                                : pesanan.status}
+                        </p>
+
+                        <p>
+                            Total: {formatRupiah(pesanan.total)}
+                        </p>
+
+                        <div className="konfirmasi-kode">
+                            <p>Kode pesanan Anda:</p>
+
+                            <strong className="kode-pesanan">
+                                {pesanan.kode_pesanan}
+                            </strong>
+                        </div>
+
+                        <small>
+                            Simpan kode ini untuk melihat detail dan
+                            status pesanan Anda melalui fitur Riwayat Pesanan.
+                        </small>
+                    </div>
                 </Pemberitahuan>
             )}
+
             {pesanError && <Pemberitahuan jenis="error">{pesanError}</Pemberitahuan>}
             
             <label>
