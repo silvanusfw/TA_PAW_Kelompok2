@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /react/
+
+    # Jangan rewrite file atau direktori yang memang tersedia.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Arahkan route React ke index.html.
+    RewriteRule ^ index.html [L]
+</IfModule>
