@@ -15,6 +15,7 @@
                 <tr>
                     <th>No</th>
                     <th>Nama Venue</th>
+                    <th>Jumlah Konser</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -24,6 +25,7 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $venue->nama }}</td>
+                        <td>{{ $venue->konsers_count }}</td>
                         <td>
                             <a href="{{ route('venue.edit', ['id' => $venue->id]) }}"
                                class="btn btn-sm btn-warning">
